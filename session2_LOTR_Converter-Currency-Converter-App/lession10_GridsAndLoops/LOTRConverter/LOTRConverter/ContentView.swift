@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import TipKit
 
 struct ContentView: View {
     
@@ -17,6 +18,8 @@ struct ContentView: View {
     
     @State var leftCurrency = Currency.silverPenny
     @State var rightCurrency: Currency = .goldPenny
+    
+    let currencyTip = CurrencyTip()
     
     @FocusState var leftTyping
     @FocusState var rightTyping
@@ -59,9 +62,11 @@ struct ContentView: View {
                                 .font(.headline)
                                 .foregroundStyle(.white)
                         }.padding(.bottom, -5)
-                            .onTapGesture {
-                                showSelectCurrency.toggle()
-                            }
+                        .onTapGesture {
+                            showSelectCurrency.toggle()
+                            currencyTip.invalidate(reason: .actionPerformed)
+                        }
+                        .popoverTip(currencyTip, arrowEdge: .bottom)
                         
                         // bottom, Text Field
                         TextField("Amount", text: $leftAmount)
@@ -95,6 +100,8 @@ struct ContentView: View {
                         }.padding(.bottom, -5)
                             .onTapGesture {
                                 showSelectCurrency.toggle()
+                                
+                                currencyTip.invalidate(reason: .actionPerformed)
                             }
                         
                         // bottom, Text Field
@@ -127,6 +134,9 @@ struct ContentView: View {
                         
                 }
                 
+            }
+            .task {
+                try? Tips.configure()
             }
             .onChange(of: leftAmount) {
                 if leftTyping {
