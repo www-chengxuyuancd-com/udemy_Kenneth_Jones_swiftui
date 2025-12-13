@@ -18,6 +18,9 @@ struct ContentView: View {
     @State var leftCurrency = Currency.silverPenny
     @State var rightCurrency: Currency = .goldPenny
     
+    @FocusState var leftTyping
+    @FocusState var rightTyping
+    
     var body: some View {
         ZStack{
             // Background Image
@@ -63,9 +66,8 @@ struct ContentView: View {
                         // bottom, Text Field
                         TextField("Amount", text: $leftAmount)
                             .textFieldStyle(.roundedBorder)
-                            .onChange(of: leftAmount) {
-                                rightAmount = leftCurrency.convert(amountString: leftAmount, currency: rightCurrency)
-                            }
+                            .focused($leftTyping)
+                            
                         
                     }
                     
@@ -99,6 +101,8 @@ struct ContentView: View {
                         TextField("Amount", text: $rightAmount)
                             .textFieldStyle(.roundedBorder)
                             .multilineTextAlignment(.trailing)
+                            .focused($rightTyping)
+                            
                     }
                     
                 }.padding()
@@ -122,6 +126,16 @@ struct ContentView: View {
                         
                 }
                 
+            }
+            .onChange(of: leftAmount) {
+                if leftTyping {
+                    rightAmount = leftCurrency.convert(leftAmount, to: rightCurrency)
+                }
+            }
+            .onChange(of: rightAmount) {
+                if rightTyping {
+                    leftAmount = rightCurrency.convert(rightAmount, to:leftCurrency)
+                }
             }
             .sheet(isPresented: $showExchangeInfo){
                 ExchangeInfo()
