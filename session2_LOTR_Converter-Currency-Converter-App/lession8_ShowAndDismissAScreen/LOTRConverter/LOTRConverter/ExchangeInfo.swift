@@ -7,7 +7,9 @@
 
 import SwiftUI
 
-struct ExchangeInfoView: View {
+struct ExchangeInfo: View {
+    @Environment(\.dismiss) var dismiss
+    
     var body: some View {
         ZStack {
             Image(.parchment)
@@ -34,7 +36,8 @@ struct ExchangeInfoView: View {
                 
                 // Done Button
                 Button("Done") {
-                    
+                    print(dismiss)
+                    dismiss()
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(.brown.mix(with: .black, by: 0.2))
@@ -50,6 +53,6 @@ struct ExchangeInfoView: View {
 }
 
 #Preview {
-    ExchangeInfoView()
+    ExchangeInfo()
 //    ExtractedView()
 }

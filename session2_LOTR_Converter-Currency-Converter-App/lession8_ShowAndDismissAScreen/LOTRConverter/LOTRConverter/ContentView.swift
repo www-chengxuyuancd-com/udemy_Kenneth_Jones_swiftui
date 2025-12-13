@@ -106,8 +106,12 @@ struct ContentView: View {
                             .font(.largeTitle)
                             .foregroundStyle(.white)
                     }.padding(.trailing)
+                        
                 }
                 
+            }
+            .sheet(isPresented: $showExchangeInfo){
+                ExchangeInfo()
             }
 //            .border(.blue)
         }
