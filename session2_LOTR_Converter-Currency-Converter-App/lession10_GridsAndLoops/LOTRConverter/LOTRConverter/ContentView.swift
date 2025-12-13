@@ -10,8 +10,13 @@ import SwiftUI
 struct ContentView: View {
     
     @State var showExchangeInfo = false
+    @State var showSelectCurrency = false
+    
     @State var leftAmount = ""
     @State var rightAmount = ""
+    
+    @State var leftCurrency = Currency.silverPenny
+    @State var rightCurrency: Currency = .goldPenny
     
     var body: some View {
         ZStack{
@@ -41,16 +46,19 @@ struct ContentView: View {
                         // top
                         HStack {
                             // Image
-                            Image(.silverpenny)
+                            Image(leftCurrency.image)
                                 .resizable()
                                 .scaledToFit()
                                 .frame(height: 33)
                             
                             // text
-                            Text("Silver Piece")
+                            Text(leftCurrency.name)
                                 .font(.headline)
                                 .foregroundStyle(.white)
                         }.padding(.bottom, -5)
+                            .onTapGesture {
+                                showSelectCurrency.toggle()
+                            }
                         
                         // bottom, Text Field
                         TextField("Amount", text: $leftAmount)
@@ -70,16 +78,19 @@ struct ContentView: View {
                     VStack {
                         HStack {
                             // Image
-                            Image(.goldpenny)
+                            Image(rightCurrency.image)
                                 .resizable()
                                 .scaledToFit()
                                 .frame(height: 33)
                             
                             // text
-                            Text("Gold Piece")
+                            Text(rightCurrency.name)
                                 .font(.headline)
                                 .foregroundStyle(.white)
                         }.padding(.bottom, -5)
+                            .onTapGesture {
+                                showSelectCurrency.toggle()
+                            }
                         
                         // bottom, Text Field
                         TextField("Amount", text: $rightAmount)
@@ -100,7 +111,6 @@ struct ContentView: View {
                     
                     Button {
                         showExchangeInfo.toggle()
-                        print("showExchangeInfo value: \(showExchangeInfo)")
                     } label: {
                         Image(systemName: "info.circle.fill")
                             .font(.largeTitle)
@@ -113,11 +123,14 @@ struct ContentView: View {
             .sheet(isPresented: $showExchangeInfo){
                 ExchangeInfo()
             }
+            .sheet(isPresented: $showSelectCurrency) {
+                SelectCurrency(topCurrency: leftCurrency, bottomCurrency: rightCurrency)
+            }
 //            .border(.blue)
         }
     }
 }
 
 #Preview {
-    ContentView()
+    ContentView(leftCurrency: .goldPenny, rightCurrency: .silverPenny)
 }
