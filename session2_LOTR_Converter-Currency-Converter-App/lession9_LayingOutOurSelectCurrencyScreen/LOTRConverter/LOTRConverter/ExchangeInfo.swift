@@ -36,7 +36,6 @@ struct ExchangeInfo: View {
                 
                 // Done Button
                 Button("Done") {
-                    print(dismiss)
                     dismiss()
                 }
                 .buttonStyle(.borderedProminent)
