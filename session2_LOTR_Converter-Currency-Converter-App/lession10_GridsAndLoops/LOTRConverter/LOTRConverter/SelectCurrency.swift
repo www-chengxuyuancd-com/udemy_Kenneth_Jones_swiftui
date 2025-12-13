@@ -10,7 +10,7 @@ import SwiftUI
 
 struct SelectCurrency: View {
     @Environment(\.dismiss) var dismiss
-    @State var selectedCurrency: Currency
+    @State var currency: Currency
     
     var body: some View {
         ZStack {
@@ -35,7 +35,7 @@ struct SelectCurrency: View {
 //                    CurrencyIcon(currencyImage: .goldpiece, currencyName: "Gold Piece")
                     
                     ForEach(Currency.allCases) { currency in
-                        if selectedCurrency == currency {
+                        if self.currency == currency {
                             CurrencyIcon(currencyImage: currency.image, currencyName: currency.name)
                                 .shadow(color: .black, radius: 10)
                                 .overlay {
@@ -74,5 +74,5 @@ struct SelectCurrency: View {
 
 
 #Preview {
-    SelectCurrency(selectedCurrency: .copperPenny)
+    SelectCurrency(currency: .copperPenny)
 }
