@@ -43,6 +43,11 @@ struct SelectCurrency: View {
                                         .stroke(lineWidth: 3)
                                         .opacity(0.5)
                                 }
+                        } else {
+                            CurrencyIcon(currencyImage: currency.image, currencyName: currency.name)
+                                .onTapGesture {
+                                    self.currency = currency
+                                }
                         }
                         
                     }
