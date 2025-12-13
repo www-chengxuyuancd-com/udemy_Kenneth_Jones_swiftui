@@ -10,8 +10,8 @@ import SwiftUI
 
 struct SelectCurrency: View {
     @Environment(\.dismiss) var dismiss
-    @State var topCurrency: Currency
-    @State var bottomCurrency: Currency
+    @Binding var topCurrency: Currency
+    @Binding var bottomCurrency: Currency
     
     var body: some View {
         ZStack {
@@ -28,7 +28,7 @@ struct SelectCurrency: View {
                     
                 
                 // Currency icons
-                IconGrid(currency: topCurrency)
+                IconGrid(currency: $topCurrency)
                 
                 // Text
                 Text("Select the currency you would like to convert to:")
@@ -37,7 +37,7 @@ struct SelectCurrency: View {
                     
                 
                 // Currency icons
-                IconGrid(currency: bottomCurrency)
+                IconGrid(currency: $bottomCurrency)
 
                 
                 // Done Button
@@ -64,5 +64,7 @@ struct SelectCurrency: View {
 
 
 #Preview {
-    SelectCurrency(topCurrency: .silverPenny, bottomCurrency: .copperPenny)
+    @Previewable @State var topCurrency: Currency = .silverPenny
+    @Previewable @State var bottomCurrency: Currency = .copperPenny
+    SelectCurrency(topCurrency: $topCurrency, bottomCurrency: $bottomCurrency)
 }
