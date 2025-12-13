@@ -4,6 +4,7 @@
 //
 //  Created by Jie Xu on 2025/12/13.
 //
+import SwiftUI
 
 enum Currency: Double {
     case copperPenny = 6400    // default will be 0.000
@@ -11,4 +12,35 @@ enum Currency: Double {
     case silverPiece = 16   // default will be 2.000
     case goldPenny   = 4    // default will be 3.000
     case goldPiece   = 1   // default will be 4.000
+    
+    // developer.apple.com/documentation
+    var image: ImageResource {
+        switch self {
+        case .copperPenny:
+                .copperpenny
+        case .silverPenny:
+                .silverpenny
+        case .silverPiece:
+                .silverpiece
+        case .goldPenny:
+                .goldpenny
+        case .goldPiece:
+                .goldpiece
+        }
+    }
+    
+    var name: String {
+        switch self {
+        case .copperPenny:
+            "Copper Penny"
+        case .silverPenny:
+            "Silver Penny"
+        case .silverPiece:
+            "Silver Piece"
+        case .goldPenny:
+            "Gold Penny"
+        case .goldPiece:
+            "Gold Piece"
+        }
+    }
 }
