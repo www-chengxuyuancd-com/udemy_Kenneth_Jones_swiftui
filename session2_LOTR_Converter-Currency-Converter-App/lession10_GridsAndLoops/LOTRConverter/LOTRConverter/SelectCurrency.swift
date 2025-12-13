@@ -26,11 +26,15 @@ struct SelectCurrency: View {
                 
                 // Currency icons
                 LazyVGrid(columns: [GridItem(), GridItem(), GridItem()]) {
-                    CurrencyIcon(currencyImage: .goldpiece, currencyName: "Gold Piece")
-                    CurrencyIcon(currencyImage: .goldpiece, currencyName: "Gold Piece")
-                    CurrencyIcon(currencyImage: .goldpiece, currencyName: "Gold Piece")
-                    CurrencyIcon(currencyImage: .goldpiece, currencyName: "Gold Piece")
-                    CurrencyIcon(currencyImage: .goldpiece, currencyName: "Gold Piece")
+//                    CurrencyIcon(currencyImage: .goldpiece, currencyName: "Gold Piece")
+//                    CurrencyIcon(currencyImage: .goldpiece, currencyName: "Gold Piece")
+//                    CurrencyIcon(currencyImage: .goldpiece, currencyName: "Gold Piece")
+//                    CurrencyIcon(currencyImage: .goldpiece, currencyName: "Gold Piece")
+//                    CurrencyIcon(currencyImage: .goldpiece, currencyName: "Gold Piece")
+                    
+                    ForEach(0..<5) { _ in
+                        CurrencyIcon(currencyImage: .goldpiece, currencyName: "Gold Piece")
+                    }
                 }
                 
                 // Text
