@@ -33,8 +33,8 @@ struct SelectCurrency: View {
 //                    CurrencyIcon(currencyImage: .goldpiece, currencyName: "Gold Piece")
 //                    CurrencyIcon(currencyImage: .goldpiece, currencyName: "Gold Piece")
                     
-                    ForEach(0..<5) { _ in
-                        CurrencyIcon(currencyImage: .goldpiece, currencyName: "Gold Piece")
+                    ForEach(Currency.allCases) { currency in
+                        CurrencyIcon(currencyImage: currency.image, currencyName: currency.name)
                     }
                 }
                 
