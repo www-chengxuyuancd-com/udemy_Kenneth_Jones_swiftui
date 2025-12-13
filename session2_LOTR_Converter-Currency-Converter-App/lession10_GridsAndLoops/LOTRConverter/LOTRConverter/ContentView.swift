@@ -63,6 +63,9 @@ struct ContentView: View {
                         // bottom, Text Field
                         TextField("Amount", text: $leftAmount)
                             .textFieldStyle(.roundedBorder)
+                            .onChange(of: leftAmount) {
+                                rightAmount = leftCurrency.convert(amountString: leftAmount, currency: rightCurrency)
+                            }
                         
                     }
                     
