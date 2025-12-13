@@ -25,7 +25,13 @@ struct SelectCurrency: View {
                     
                 
                 // Currency icons
-                CurrencyIcon(currencyImage: .goldpiece, currencyName: "Gold Piece")
+                LazyVGrid(columns: [GridItem(), GridItem(), GridItem()]) {
+                    CurrencyIcon(currencyImage: .goldpiece, currencyName: "Gold Piece")
+                    CurrencyIcon(currencyImage: .goldpiece, currencyName: "Gold Piece")
+                    CurrencyIcon(currencyImage: .goldpiece, currencyName: "Gold Piece")
+                    CurrencyIcon(currencyImage: .goldpiece, currencyName: "Gold Piece")
+                    CurrencyIcon(currencyImage: .goldpiece, currencyName: "Gold Piece")
+                }
                 
                 // Text
                 Text("Select the currency you would like to convert to:")
