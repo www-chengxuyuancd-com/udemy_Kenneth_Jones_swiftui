@@ -58,6 +58,9 @@ struct SelectCurrency: View {
         .onTapGesture {
             print("SelectCurrency topCurrency: \(topCurrency)")
             print("SelectCurrency bottomCurrency: \(bottomCurrency)")
+            UserDefaults.standard.set(topCurrency.rawValue, forKey: "leftCurrency")
+            let rawLeftCurrencyValue = UserDefaults.standard.double(forKey: "leftCurrency")
+            print("leftCurrency -----------> \(rawLeftCurrencyValue)")
         }
     }
 }

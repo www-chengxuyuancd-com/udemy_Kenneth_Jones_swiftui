@@ -12,6 +12,7 @@ enum Currency: Double, CaseIterable, Identifiable {
     case silverPiece = 16   // default will be 2.000
     case goldPenny   = 4    // default will be 3.000
     case goldPiece   = 1   // default will be 4.000
+    case diamond = 0.001
     
     var id: Currency {
 //        rawValue
@@ -30,6 +31,8 @@ enum Currency: Double, CaseIterable, Identifiable {
                 .goldpenny
         case .goldPiece:
                 .goldpiece
+        case .diamond:
+                .diamond
         }
     }
     
@@ -45,6 +48,8 @@ enum Currency: Double, CaseIterable, Identifiable {
             "Gold Penny"
         case .goldPiece:
             "Gold Piece"
+        case .diamond:
+            "Diamond"
         }
     }
     

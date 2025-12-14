@@ -16,8 +16,30 @@ struct ContentView: View {
     @State var leftAmount = ""
     @State var rightAmount = ""
     
-    @State var leftCurrency = Currency.silverPenny
-    @State var rightCurrency: Currency = .goldPenny
+    @State var leftCurrency = {
+        let rawLeftCurrencyValue = UserDefaults.standard.double(forKey: "leftCurrency")
+        
+        // 检查是否是默认值（未设置时 UserDefaults 返回 0.0）
+        if rawLeftCurrencyValue != 0.0 {
+            // 这里需要根据你的 Currency 类型的具体实现来调整
+            // 如果 Currency 有 rawValue 初始化器
+            return Currency(rawValue: rawLeftCurrencyValue) ?? Currency.silverPenny
+        }
+        
+        return Currency.silverPenny
+    }()
+    @State var rightCurrency = {
+        let rawRightCurrencyValue = UserDefaults.standard.double(forKey: "rightCurrency")
+        
+        // 检查是否是默认值（未设置时 UserDefaults 返回 0.0）
+        if rawRightCurrencyValue != 0.0 {
+            // 这里需要根据你的 Currency 类型的具体实现来调整
+            // 如果 Currency 有 rawValue 初始化器
+            return Currency(rawValue: rawRightCurrencyValue) ?? Currency.goldPenny
+        }
+        
+        return Currency.goldPenny
+    }()
     
     let currencyTip = CurrencyTip()
     
@@ -65,6 +87,7 @@ struct ContentView: View {
                         .onTapGesture {
                             showSelectCurrency.toggle()
                             currencyTip.invalidate(reason: .actionPerformed)
+
                         }
                         .popoverTip(currencyTip, arrowEdge: .bottom)
                         
@@ -102,6 +125,9 @@ struct ContentView: View {
                                 showSelectCurrency.toggle()
                                 
                                 currencyTip.invalidate(reason: .actionPerformed)
+                                
+                                UserDefaults.standard.set(rightCurrency.rawValue, forKey: "rightCurrency")
+
                             }
                         
                         // bottom, Text Field
